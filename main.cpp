@@ -1,7 +1,7 @@
 /**
  * @file main.cpp
  * @brief Ders Kayıt ve Not Sistemi uygulamasının giriş noktası ve başlangıç verilerinin kurulumu.
- * @author Kişi 4
+ * @author Ahmet
  * @date 17.12.2026
  */
 
