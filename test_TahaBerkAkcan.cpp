@@ -1,6 +1,6 @@
 /**
- * @file test_kisi2.cpp
- * @brief Kişi 2 modülü (CourseStatus, Enrollment, Course iş kuralları ve durum makinesi) birim testleri.
+ * @file test_TahaBerkAkcan.cpp
+ * @brief Taha Berk Akcan modülü (CourseStatus, Enrollment, Course iş kuralları ve durum makinesi) birim testleri.
  * @author Taha Berk AKCAN
  * @date 17.12.2026
  */
