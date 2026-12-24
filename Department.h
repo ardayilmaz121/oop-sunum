@@ -1,7 +1,7 @@
 /**
  * @file Department.h
  * @brief Bölüm kullanıcılarını, derslerini ve kayıt/kimlik doğrulama akışını yöneten sınıf.
- * @author Kişi 4
+ * @author Ahmet
  * @date 17.12.2026
  */
 
