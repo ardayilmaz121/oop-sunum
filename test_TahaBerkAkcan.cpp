@@ -165,7 +165,7 @@ int main() {
     // Not listesini yazdır
     c.printGradeList();
 
-    // 6. Kopyalama (Rule of Five) ve proje bonusu ile 100 üst sınırı testi
+    // 6. Kopyalama (Rule of Three) ve proje bonusu ile 100 üst sınırı testi
     Course c2(102, "Proje Dersi", 3, 5, &inst, &pfPolicy);
     c2.addAssessment(new Project("Proje", 100.0, 10.0));
     c2.enroll(&s1);
