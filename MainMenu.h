@@ -1,7 +1,7 @@
 /**
  * @file MainMenu.h
  * @brief Uygulamanın ana giriş menüsünü yöneten menü nesnesi.
- * @author Kişi 4
+ * @author   Ahmet
  * @date 17.12.2026
  */
 
