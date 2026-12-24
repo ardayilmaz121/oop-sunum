@@ -1,8 +1,8 @@
 /**
- * @file Assessment.cpp
- * @brief Assessment soyut temel sınıfının gerçeklemesi.
- * @author Emir Ali BALCI
- * @date 17.12.2026
+ file: Assessment.cpp
+ brief: Assessment soyut temel sınıfının gerçeklemesi.
+ author: Emir Ali BALCI
+ date: 17.12.2026
  */
 
 #include "Assessment.h"
@@ -42,7 +42,6 @@ void Assessment::validateScore(double score) const {
     }
 }
 
-bool Assessment::isPassing(double /*score*/) const {
-    // Varsayılan olarak alt sınıf ek bir geçme barajı tanımlamadıkça geçerli sayılır.
+bool Assessment::isPassing(double score) const {
     return true;
 }
