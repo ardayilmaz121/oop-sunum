@@ -1,5 +1,5 @@
 /**
- * @file test_kisi1.cpp
+ * @file test_emir.cpp
  * @brief Emir Ali BALCI modülü (Assessment hiyerarşisi, GradingPolicy hiyerarşisi ve Exceptions) birim testleri.
  * @author Emir Ali BALCI
  * @date 17.12.2026
