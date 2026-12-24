@@ -1,7 +1,7 @@
 /**
  * @file Department.cpp
  * @brief Department sınıfının gerçeklemesi.
- * @author Kişi 4
+ * @author Ahmet
  * @date 17.12.2026
  */
 
