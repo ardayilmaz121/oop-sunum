@@ -23,8 +23,8 @@ class Student;
 /**
  * @brief Ders çekirdek sınıfı (Open -> Grading -> Finalized durum makinesi).
  *
- * assessments üzerinde composition (sahiplik) ilişkisi vardır; Rule of Five ile
- * kopyalama, taşıma ve bellek temizliği güvenli biçimde yönetilir.
+ * assessments üzerinde composition (sahiplik) ilişkisi vardır; Rule of Three ile
+ * derin kopyalama ve bellek temizliği güvenli biçimde yönetilir.
  */
 class Course {
 private:
@@ -57,11 +57,9 @@ public:
            Instructor* instructor,
            GradingPolicy* policy);
 
-    // Rule of Five (std::vector<Course> içinde güvenli kopyalama/taşıma için)
+    // Rule of Three (std::vector<Course> içinde güvenli derin kopyalama ve bellek temizliği için)
     Course(const Course& other);
     Course& operator=(const Course& other);
-    Course(Course&& other) noexcept;
-    Course& operator=(Course&& other) noexcept;
     ~Course();
 
     // Rutin getter fonksiyonları

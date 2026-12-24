@@ -14,10 +14,6 @@
 #include <iomanip>
 #include <iostream>
 
-namespace {
-constexpr double WEIGHT_EPS = 1e-9;
-}
-
 void Course::clearAssessments() {
     for (Assessment* a : assessments) {
         delete a;
@@ -75,20 +71,6 @@ Course::Course(const Course& other)
 
 Course& Course::operator=(const Course& other) {
     if (this != &other) {
-        // Exception safety: önce klonları oluştur, sonra mevcut veriyi değiştir
-        std::vector<Assessment*> cloned;
-        cloned.reserve(other.assessments.size());
-        try {
-            for (const Assessment* a : other.assessments) {
-                cloned.push_back(a->clone());
-            }
-        } catch (...) {
-            for (Assessment* a : cloned) {
-                delete a;
-            }
-            throw;
-        }
-
         clearAssessments();
         courseID = other.courseID;
         name = other.name;
@@ -96,39 +78,13 @@ Course& Course::operator=(const Course& other) {
         capacity = other.capacity;
         status = other.status;
         instructor = other.instructor;
-        assessments = std::move(cloned);
         enrollments = other.enrollments;
         policy = other.policy;
-    }
-    return *this;
-}
 
-Course::Course(Course&& other) noexcept
-    : courseID(other.courseID),
-      name(std::move(other.name)),
-      credits(other.credits),
-      capacity(other.capacity),
-      status(other.status),
-      instructor(other.instructor),
-      assessments(std::move(other.assessments)),
-      enrollments(std::move(other.enrollments)),
-      policy(other.policy) {
-    other.assessments.clear();
-}
-
-Course& Course::operator=(Course&& other) noexcept {
-    if (this != &other) {
-        clearAssessments();
-        courseID = other.courseID;
-        name = std::move(other.name);
-        credits = other.credits;
-        capacity = other.capacity;
-        status = other.status;
-        instructor = other.instructor;
-        assessments = std::move(other.assessments);
-        enrollments = std::move(other.enrollments);
-        policy = other.policy;
-        other.assessments.clear();
+        assessments.reserve(other.assessments.size());
+        for (const Assessment* a : other.assessments) {
+            assessments.push_back(a->clone());
+        }
     }
     return *this;
 }
@@ -204,7 +160,7 @@ void Course::addAssessment(Assessment* a) {
     }
 
     double newTotal = getTotalWeight() + a->getWeight();
-    if (newTotal > 100.0 + WEIGHT_EPS) {
+    if (newTotal > 100.0) {
         throw InvalidWeightException(
             "Toplam agirlik 100'u asamaz. Degerlendirme eklenemedi.");
     }
@@ -270,7 +226,7 @@ void Course::startGrading() {
     }
 
     double total = getTotalWeight();
-    if (std::fabs(total - 100.0) > WEIGHT_EPS) {
+    if (total != 100.0) {
         throw InvalidWeightException(
             "Not girisini baslatmak icin degerlendirmelerin toplam agirligi tam 100 olmalidir.");
     }
