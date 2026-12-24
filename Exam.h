@@ -1,41 +1,40 @@
-/**
- * @file Exam.h
- * @brief 100 üzerinden notlandırılan ve isteğe bağlı baraj (minScore) içeren sınav sınıfı.
- * @author Emir Ali BALCI
- * @date 17.12.2026
+/*
+ file: Exam.cpp
+ brief: Exam sınıfının oluşması.
+ author: Emir Ali BALCI
+ date: 17.12.2026
  */
 
-#ifndef EXAM_H
-#define EXAM_H
+#include "Exam.h"
+#include "Exceptions.h"
 
-#include "Assessment.h"
+Exam::Exam(const std::string& name, double weight, double minScore): Assessment(name, weight), minScore(minScore) {
+    if (minScore < 0.0 || minScore > 100.0) {
+        throw InvalidScoreException("Sinav asgari gecme notu (minScore) 0 ile 100 arasinda olmalidir.");
+    }
+}
 
-/**
- * @brief Sınav değerlendirmesi (Assessment alt sınıfı).
- */
-class Exam : public Assessment {
-private:
-    double minScore; // Dersi geçmek için gereken en düşük sınav notu (yoksa 0)
+double Exam::getMinScore() const {
+    return minScore;
+}
 
-public:
-    /**
-     * @brief Exam kurucusu.
-     * @param name Sınav adı (örn. Midterm, Final).
-     * @param weight Ağırlık yüzdesi.
-     * @param minScore Asgari geçme notu (varsayılan 0.0, [0, 100] aralığında).
-     */
-    Exam(const std::string& name, double weight, double minScore = 0.0);
+double Exam::getMaxScore() const {
+    return 100.0;
+}
 
-    ~Exam() override = default;
+double Exam::contribution(double score) const {
+    validateScore(score);
+    return getWeight() * score / 100.0;
+}
 
-    double getMinScore() const;
+bool Exam::isPassing(double score) const {
+    return score >= minScore;
+}
 
-    // Assessment sanal metotlarının gerçeklemeleri
-    double getMaxScore() const override;
-    double contribution(double score) const override;
-    bool isPassing(double score) const override;
-    Assessment* clone() const override;
-    std::string getTypeName() const override;
-};
+Assessment* Exam::clone() const {
+    return new Exam(*this);
+}
 
-#endif // EXAM_H
+std::string Exam::getTypeName() const {
+    return "Exam";
+}
