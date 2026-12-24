@@ -11,22 +11,22 @@
 #include <string>
 
 /**
- * @brief Tüm konsol menülerinin (MainMenu, StudentMenu, InstructorMenu) ortak temel sınıfı.
- *
- * run() şablon metodu ortak menü döngüsünü ve hata yakalama akışını yönetir;
- * alt sınıflar yalnızca seçenekleri yazdırma (displayOptions) ve işleme (handleChoice) adımlarını belirler.
+ Tüm konsol menülerinin (MainMenu, StudentMenu, InstructorMenu) ortak temel sınıfı.
+ 
+run() şablon metodu ortak menü döngüsünü ve hata yakalama akışını yönetir;
+alt sınıflar yalnızca seçenekleri yazdırma (displayOptions) ve işleme (handleChoice) adımlarını belirler.
  */
 class Menu {
 protected:
     /**
-     * @brief Menü başlığını ve seçeneklerini ekrana yazdırır.
+     Menü başlığını ve seçeneklerini ekrana yazdırır.
      */
     virtual void displayOptions() const = 0;
 
     /**
-     * @brief Kullanıcının seçimini işler.
-     * @param choice Kullanıcının girdiği tam sayı seçim.
-     * @return Menü çalışmaya devam edecekse true, çıkış/oturum kapatma ise false.
+     Kullanıcının seçimini işler.
+     choice Kullanıcının girdiği tam sayı seçim.
+     Menü çalışmaya devam edecekse true, çıkış/oturum kapatma ise false.
      */
     virtual bool handleChoice(int choice) = 0;
 
@@ -40,7 +40,7 @@ public:
     virtual ~Menu() = default;
 
     /**
-     * @brief Menü etkileşim döngüsünü çalıştırır.
+     Menü etkileşim döngüsünü çalıştırır.
      */
     void run();
 };
