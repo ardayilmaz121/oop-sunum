@@ -11,7 +11,7 @@
 #include "User.h"
 
 /**
- * @brief Öğrenci sınıfı (User alt sınıfı).
+ Öğrenci sınıfı (User alt sınıfı).
  */
 class Student : public User {
 private:
