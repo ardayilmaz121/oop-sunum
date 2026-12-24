@@ -10,8 +10,8 @@
 
 #include <string>
 
-/**
- * @brief Dersin notlandırma stratejisini tanımlayan soyut temel sınıf (Abstract Base Class).
+/*
+ Dersin notlandırma stratejisini tanımlayan  Abstract Base Class.
  */
 class GradingPolicy {
 public:
