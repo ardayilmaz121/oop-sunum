@@ -1,7 +1,7 @@
 /**
  * @file MainMenu.cpp
  * @brief MainMenu sınıfının gerçeklemesi.
- * @author Kişi 4
+ * @author Ahmet Özdemir
  * @date 17.12.2026
  */
 

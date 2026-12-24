@@ -1,7 +1,7 @@
 /**
  * @file Templates.h
  * @brief Proje genelinde ID tabanlı arama, listeleme ve filtreleme için genel amaçlı C++ şablonları (Templates).
- * @author Kişi 4
+ * @author Ahmet Özdemir
  * @date 17.12.2026
  */
 
