@@ -1,8 +1,8 @@
-/**
- * @file Assessment.h
- * @brief Ders değerlendirme bileşenleri için soyut temel sınıf (Abstract Base Class).
- * @author Emir Ali BALCI
- * @date 17.12.2026
+/*
+ file: Assessment.h
+ brief: Ders değerlendirme için Abstract Base Class.
+ author Emir Ali BALCI
+ date 17.12.2026
  */
 
 #ifndef ASSESSMENT_H
@@ -10,67 +10,61 @@
 
 #include <string>
 
-/**
- * @brief Sınav, ödev ve proje gibi notlandırılan bileşenlerin ortak arayüzü.
- *
- * Polymorphism ve Template Method desenini (validateScore -> getMaxScore) kullanır.
+/*
+ Exam, Homework ve Project gibi sınıfların ortak arayüzü.
+ Polymorphism ve Template Method desenini (validateScore -> getMaxScore) kullanır.
  */
 class Assessment {
 private:
-    std::string name; // Değerlendirmenin adı (örn. Midterm, Final)
+    std::string name; // Değerlendirmenin adı 
     double weight;    // Ortalamadaki ağırlık yüzdesi (> 0)
 
 public:
-    /**
-     * @brief Assessment kurucusu.
-     * @param name Değerlendirme adı (boş olamaz).
-     * @param weight Ağırlık yüzdesi (0'dan büyük olmalıdır).
-     * @throws InvalidWeightException weight <= 0 ise.
-     * @throws CourseSystemException name boş ise.
+    /*
+     Assessment constructor.
+     throws InvalidWeightException weight <= 0 ise.
+     throws CourseSystemException name boş ise.
      */
     Assessment(const std::string& name, double weight);
 
-    /**
-     * @brief Soyut temel sınıf için sanal yıkıcı (virtual destructor).
+    /*
+     Temel sınıf için (virtual destructor).
      */
     virtual ~Assessment();
 
-    // Rutin getter fonksiyonları
+    
     std::string getName() const;
     double getWeight() const;
 
-    /**
-     * @brief Bu değerlendirme için geçerli en yüksek puanı döndürür (saf sanal).
+    /*
+      Geçerli en yüksek puanı döndürür(pure virtual).
      */
     virtual double getMaxScore() const = 0;
 
-    /**
-     * @brief Verilen notun [0, getMaxScore()] aralığında olduğunu doğrular.
-     * @param score Denetlenecek not.
-     * @throws InvalidScoreException Not geçerli aralık dışındaysa.
+    /*
+     Verilen notun [0, getMaxScore()] aralığında olduğunu doğrular.
      */
     void validateScore(double score) const;
 
-    /**
-     * @brief Verilen notun ders ortalamasına katkısını hesaplar (saf sanal).
+    /*
+     Verilen notun ders ortalamasına katkısını hesaplar (pure virtual).
      */
     virtual double contribution(double score) const = 0;
 
-    /**
-     * @brief Notun değerlendirmenin asgari geçme koşulunu sağlayıp sağlamadığını döndürür.
-     *        Varsayılan olarak true döner.
+    /*
+     Notun değerlendirmenin alt sınırı geçip gecmedigini kontrol edip  döndürür.      
      */
     virtual bool isPassing(double score) const;
 
-    /**
-     * @brief Değerlendirme nesnesinin polimorfik kopyasını oluşturur (Prototype Pattern).
+    /*
+      Değerlendirme nesnesinin polimorfik kopyasını oluşturur.
      */
     virtual Assessment* clone() const = 0;
 
-    /**
-     * @brief Değerlendirme türünü metin olarak döndürür (örn. "Exam", "Homework", "Project").
+    /*
+    Değerlendirme türünü metin olarak döndürür.
      */
     virtual std::string getTypeName() const = 0;
 };
 
-#endif // ASSESSMENT_H
+#endif 
