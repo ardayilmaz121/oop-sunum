@@ -1,8 +1,8 @@
-/**
- * @file LetterGrading.cpp
- * @brief LetterGrading sınıfının gerçeklemesi.
- * @author Emir Ali BALCI
- * @date 17.12.2026
+/*
+ file: LetterGrading.cpp
+ brief: LetterGrading sınıfının gerçeklemesi.
+ author: Emir Ali BALCI
+ date: 17.12.2026
  */
 
 #include "LetterGrading.h"

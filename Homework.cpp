@@ -1,8 +1,8 @@
-/**
- * @file Homework.cpp
- * @brief Homework sınıfının gerçeklemesi.
- * @author Emir Ali BALCI
- * @date 17.12.2026
+/*
+ file: Homework.cpp
+ brief: Homework sınıfının gerçeklemesi.
+ author: Emir Ali BALCI
+ date: 17.12.2026
  */
 
 #include "Homework.h"

@@ -1,8 +1,8 @@
-/**
- * @file PassFailGrading.cpp
- * @brief PassFailGrading sınıfının gerçeklemesi.
- * @author Emir Ali BALCI
- * @date 17.12.2026
+/*
+ file: PassFailGrading.cpp
+ brief: PassFailGrading sınıfının gerçeklemesi.
+ author: Emir Ali BALCI
+ date: 17.12.2026
  */
 
 #include "PassFailGrading.h"

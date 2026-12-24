@@ -1,8 +1,8 @@
-/**
- * @file Project.cpp
- * @brief Project sınıfının gerçeklemesi.
- * @author Emir Ali BALCI
- * @date 17.12.2026
+/*
+ file: Project.cpp
+ brief: Project sınıfının gerçeklemesi.
+ author: Emir Ali BALCI
+ date: 17.12.2026
  */
 
 #include "Project.h"

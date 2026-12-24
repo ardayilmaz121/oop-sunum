@@ -1,15 +1,14 @@
-/**
- * @file Exam.cpp
- * @brief Exam sınıfının gerçeklemesi.
- * @author Emir Ali BALCI
- * @date 17.12.2026
+/*
+ file: Exam.cpp
+ brief: Exam sınıfının oluşması.
+ author: Emir Ali BALCI
+ date: 17.12.2026
  */
 
 #include "Exam.h"
 #include "Exceptions.h"
 
-Exam::Exam(const std::string& name, double weight, double minScore)
-    : Assessment(name, weight), minScore(minScore) {
+Exam::Exam(const std::string& name, double weight, double minScore): Assessment(name, weight), minScore(minScore) {
     if (minScore < 0.0 || minScore > 100.0) {
         throw InvalidScoreException("Sinav asgari gecme notu (minScore) 0 ile 100 arasinda olmalidir.");
     }
