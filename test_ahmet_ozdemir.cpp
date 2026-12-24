@@ -24,7 +24,7 @@ static bool approxEqual(double a, double b, double eps = 1e-6) {
 }
 
 int main() {
-    std::cout << "=== Kisi 4 Birim ve Uctan Uca Entegrasyon Testleri Basliyor ===\n";
+    std::cout << "=== Ahmet Birim ve Uctan Uca Entegrasyon Testleri Basliyor ===\n";
 
     Department dept("Bilgisayar Muhendisligi");
 
@@ -129,6 +129,6 @@ int main() {
     ntp->printGradeList();
     sem->printGradeList();
 
-    std::cout << "=== Kisi 4 Tum Birim ve Entegrasyon Testleri BASARIYLA GECTI ===\n";
+    std::cout << "=== Ahmet Tum Birim ve Entegrasyon Testleri BASARIYLA GECTI ===\n";
     return 0;
 }
