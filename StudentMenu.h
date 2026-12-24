@@ -13,8 +13,8 @@
 class Department;
 class Student;
 
-/**
- * @brief Öğrencinin ders listeleme, kayıt, bırakma ve not görüntüleme işlemlerini yürüten menü.
+/*
+ Öğrencinin ders listeleme, kayıt, bırakma ve not görüntüleme işlemlerini yürüten menü.
  */
 class StudentMenu : public Menu {
 private:
