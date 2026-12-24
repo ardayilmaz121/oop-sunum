@@ -13,7 +13,7 @@
 class Department;
 
 /**
- * @brief Kullanıcı hiyerarşisinin soyut temel sınıfı (Student ve Instructor).
+Kullanıcı hiyerarşisinin soyut temel sınıfı (Student ve Instructor).
  */
 class User {
 private:
@@ -32,7 +32,7 @@ public:
          const std::string& password);
 
     /**
-     * @brief Soyut temel sınıf için sanal yıkıcı.
+     Soyut temel sınıf için sanal yıkıcı.
      */
     virtual ~User();
 
@@ -42,22 +42,22 @@ public:
     std::string getUsername() const;
 
     /**
-     * @brief Verilen kullanıcı adı ve şifrenin bu hesaba ait olup olmadığını doğrular.
+     Verilen kullanıcı adı ve şifrenin bu hesaba ait olup olmadığını doğrular.
      */
     bool checkAccount(const std::string& user, const std::string& pass) const;
 
     /**
-     * @brief Kullanıcının rolünü döndürür ("Student" veya "Instructor").
+     Kullanıcının rolünü döndürür ("Student" veya "Instructor").
      */
     virtual std::string getRole() const = 0;
 
     /**
-     * @brief Kullanıcının rolüne özel menüyü görüntüler ve işlemleri yürütür.
+     Kullanıcının rolüne özel menüyü görüntüler ve işlemleri yürütür.
      */
     virtual void showMenu(Department& dept) = 0;
 
     /**
-     * @brief Kullanıcının özelliklerini ekrana yazdırır.
+     Kullanıcının özelliklerini ekrana yazdırır.
      */
     virtual void printProperties() const = 0;
 };
