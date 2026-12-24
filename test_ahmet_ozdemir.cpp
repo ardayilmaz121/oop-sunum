@@ -1,7 +1,7 @@
 /**
  * @file test_kisi4.cpp
  * @brief Kişi 4 modülü (Department, Templates) birim testleri ve uçtan uca entegrasyon testi.
- * @author Kişi 4
+ * @author Ahmet
  * @date 17.12.2026
  */
 
