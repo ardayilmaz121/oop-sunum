@@ -10,9 +10,9 @@
 
 #include "User.h"
 
-/**
- * @brief Öğretim elemanı sınıfı (User alt sınıfı).
- *        Yalnızca kendi verdiği dersler üzerinde işlem yapabilir.
+/*
+Öğretim elemanı sınıfı (User alt sınıfı).
+Yalnızca kendi verdiği dersler üzerinde işlem yapabilir.
  */
 class Instructor : public User {
 private:

@@ -15,18 +15,18 @@ class Department;
 class Instructor;
 
 /**
- * @brief Öğretim elemanının yalnızca kendi dersleri üzerinde değerlendirme, politika,
- *        not girişi ve kesinleştirme işlemlerini yürüten menü.
+ Öğretim elemanının yalnızca kendi dersleri üzerinde değerlendirme, politika,
+ not girişi ve kesinleştirme işlemlerini yürüten menü.
  */
 class InstructorMenu : public Menu {
 private:
     Instructor* instructor;
     Department& department;
 
-    /**
-     * @brief Kullanıcıdan ders kimliği ister ve dersin bu öğretim elemanına ait olduğunu doğrular.
-     * @throws NotFoundException Ders bulunamazsa.
-     * @throws UnauthorizedException Ders başka bir öğretim elemanına aitse.
+    /*
+     Kullanıcıdan ders kimliği ister ve dersin bu öğretim elemanına ait olduğunu doğrular.
+     NotFoundException Ders bulunamazsa.
+     UnauthorizedException Ders başka bir öğretim elemanına aitse.
      */
     Course* selectOwnedCourse();
 
