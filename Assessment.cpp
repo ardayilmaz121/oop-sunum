@@ -36,13 +36,11 @@ void Assessment::validateScore(double score) const {
     if (score < 0.0 || score > maxVal) {
         std::ostringstream oss;
         oss << std::fixed << std::setprecision(2);
-        oss << "Gecersiz not (" << score << "): '" << name
-            << "' icin not 0.00 ile " << maxVal << " arasinda olmalidir.";
+        oss << "Gecersiz not (" << score << "): '" << name << "' icin not 0.00 ile " << maxVal << " arasinda olmalidir.";
         throw InvalidScoreException(oss.str());
     }
 }
 
-bool Assessment::isPassing(double /*score*/) const {
-    // Varsayılan olarak alt sınıf ek bir geçme barajı tanımlamadıkça geçerli sayılır.
+bool Assessment::isPassing(double score) const {
     return true;
 }
