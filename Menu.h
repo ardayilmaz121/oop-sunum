@@ -12,7 +12,6 @@
 
 /**
  Tüm konsol menülerinin (MainMenu, StudentMenu, InstructorMenu) ortak temel sınıfı.
- 
 run() şablon metodu ortak menü döngüsünü ve hata yakalama akışını yönetir;
 alt sınıflar yalnızca seçenekleri yazdırma (displayOptions) ve işleme (handleChoice) adımlarını belirler.
  */
