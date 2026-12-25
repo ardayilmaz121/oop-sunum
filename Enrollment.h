@@ -32,7 +32,7 @@ public:
      * @param student Kayıtlı öğrenci işaretçisi (nullptr olamaz).
      * @param assessmentCount Başlangıçtaki değerlendirme sayısı.
      */
-    explicit Enrollment(Student* student, std::size_t assessmentCount = 0);
+    Enrollment(Student* student, std::size_t assessmentCount = 0);
 
     ~Enrollment() = default;
 
